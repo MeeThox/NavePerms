@@ -1,0 +1,7 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<modelVersion>4.0.0</modelVersion><parent><groupId>de.example.friends</groupId><artifactId>friend-system-parent</artifactId><version>1.0.0</version></parent><artifactId>velocity</artifactId>
+<dependencies>
+<dependency><groupId>com.velocitypowered</groupId><artifactId>velocity-api</artifactId></dependency><dependency><groupId>org.mongodb</groupId><artifactId>mongodb-driver-sync</artifactId></dependency><dependency><groupId>com.zaxxer</groupId><artifactId>HikariCP</artifactId></dependency><dependency><groupId>de.example.friends</groupId><artifactId>common</artifactId><version>${project.version}</version></dependency>
+</dependencies>
+<build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><executions><execution><phase>package</phase><goals><goal>shade</goal></goals><configuration><createDependencyReducedPom>false</createDependencyReducedPom><relocations><relocation><pattern>com.zaxxer.hikari</pattern><shadedPattern>de.example.friends.lib.hikari</shadedPattern></relocation><relocation><pattern>com.mongodb</pattern><shadedPattern>de.example.friends.lib.mongodb</shadedPattern></relocation><relocation><pattern>org.bson</pattern><shadedPattern>de.example.friends.lib.bson</shadedPattern></relocation></relocations></configuration></execution></executions></plugin></plugins></build>
+</project>

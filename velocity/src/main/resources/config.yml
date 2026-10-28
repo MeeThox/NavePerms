@@ -1,0 +1,6 @@
+# Despite the filename, this file uses Java Properties syntax (key=value).
+mongodb.uri=mongodb://127.0.0.1:27017
+mongodb.database=minecraft
+# Optional authenticated example:
+# mongodb.uri=mongodb://friends_user:CHANGE_ME@127.0.0.1:27017/?authSource=admin
+friend-limit=50
