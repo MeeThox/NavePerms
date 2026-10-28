@@ -1,0 +1,4 @@
+name: NavePerms-Bungee
+version: '1.0.0'
+main: de.nave.perms.bungee.NavePermsBungee
+author: Nave

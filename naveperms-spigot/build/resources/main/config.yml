@@ -1,0 +1,115 @@
+# ═══════════════════════════════════════
+# NavePerms Konfiguration
+# ═══════════════════════════════════════
+#
+# FARBCODES:
+#   &0 schwarz    &1 dunkelblau    &2 dunkelgrün   &3 dunkelcyan
+#   &4 dunkelrot  &5 lila          &6 gold         &7 grau
+#   &8 dunkelgrau &9 blau          &a grün         &b cyan
+#   &c rot        &d magenta       &e gelb         &f weiß
+#
+#   &l fett       &o kursiv        &n unterstrichen  &m durchgestrichen
+#   &k verschlüsselt   &r reset
+#
+#   &#RRGGBB  Hex-Farbe (z.B. &#ff6600 für Orange)
+# ═══════════════════════════════════════
+
+# Prefix für alle Chat-Nachrichten vom Plugin
+prefix: "&8[&6NavePerms&8] &r"
+
+# Server-Name (für server-spezifische Permissions)
+# Jeder Server im Netzwerk braucht einen eindeutigen Namen!
+server-name: "lobby"
+
+# MySQL Datenbank (für Netzwerk-Sync)
+# Wenn deaktiviert, werden Spielerdaten nur lokal im RAM gehalten.
+# Für ein BungeeCord-Netzwerk MUSS MySQL aktiviert sein!
+mysql:
+  enabled: false
+  host: "localhost"
+  port: 3306
+  database: "naveperms"
+  user: "root"
+  password: ""
+
+# GUI Einstellungen
+gui:
+  players-per-page: 28
+  filler: GRAY_STAINED_GLASS_PANE
+  border: BLACK_STAINED_GLASS_PANE
+
+# ═══════════════════════════════════════
+# Gruppen
+# ═══════════════════════════════════════
+# Jede Gruppe hat:
+#   prefix       - vor dem Namen (z.B. "&c[Admin] ")
+#   suffix       - hinter dem Namen (meist leer)
+#   color        - Farbe des Spielernamens (z.B. "&c")
+#   weight       - höher = wichtiger (bestimmt welche Gruppe primary ist)
+#   default      - true/false (true = jeder neue Spieler bekommt diese Gruppe)
+#   permissions  - Liste der Permissions
+#   inherit      - Liste von Gruppen, deren Perms geerbt werden
+#
+# WICHTIG: Das Web-Dashboard läuft auf dem BungeeCord-Server!
+# Dort config.yml bearbeiten für Port, Passwort etc.
+# ═══════════════════════════════════════
+groups:
+  default:
+    prefix: "&7"
+    suffix: ""
+    color: "&7"
+    weight: 0
+    default: true
+    permissions:
+      - "nave.chat"
+      - "nave.spawn"
+      - "nave.help"
+    inherit: []
+
+  vip:
+    prefix: "&a[VIP] "
+    suffix: ""
+    color: "&a"
+    weight: 10
+    default: false
+    permissions:
+      - "nave.hat"
+      - "nave.nick"
+    inherit:
+      - default
+
+  moderator:
+    prefix: "&b[Mod] "
+    suffix: ""
+    color: "&b"
+    weight: 50
+    default: false
+    permissions:
+      - "nave.kick"
+      - "nave.mute"
+      - "nave.vanish"
+    inherit:
+      - vip
+
+  admin:
+    prefix: "&c[Admin] "
+    suffix: ""
+    color: "&c"
+    weight: 90
+    default: false
+    permissions:
+      - "nave.ban"
+      - "nave.gamemode"
+      - "naveperms.admin"
+    inherit:
+      - moderator
+
+  owner:
+    prefix: "&4[Owner] "
+    suffix: ""
+    color: "&4"
+    weight: 100
+    default: false
+    permissions:
+      - "*"
+    inherit: []

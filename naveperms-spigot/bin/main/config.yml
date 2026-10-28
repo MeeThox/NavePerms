@@ -1,0 +1,128 @@
+# ═══════════════════════════════════════
+# NavePerms Konfiguration
+# ═══════════════════════════════════════
+
+# Prefix für alle Chat-Nachrichten (MiniMessage Format)
+prefix: "<dark_gray>[<gradient:gold:yellow>NavePerms</gradient>] "
+
+# Server-Name (für server-spezifische Permissions)
+server-name: "lobby"
+
+# MySQL
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "naveperms"
+  user: "root"
+  password: ""
+
+# Web-Dashboard
+web:
+  enabled: true
+  port: 8585
+  api-key: "CHANGE_ME"
+
+# GUI Einstellungen
+gui:
+  # Items pro Seite im Spieler-Browser
+  players-per-page: 28
+  # Filler-Material
+  filler: GRAY_STAINED_GLASS_PANE
+  # Rahmen-Material
+  border: BLACK_STAINED_GLASS_PANE
+
+# ═══════════════════════════════════════
+# Gruppen-Definition
+# Gruppen werden hier definiert und beim Start geladen.
+# Änderungen per Command oder Web-UI werden zurück gespeichert.
+# ═══════════════════════════════════════
+groups:
+  default:
+    prefix: "<gray>"
+    suffix: ""
+    color: "<gray>"
+    weight: 0
+    default: true
+    permissions:
+      - "nave.chat"
+      - "nave.spawn"
+      - "nave.tpa"
+      - "nave.home"
+      - "nave.help"
+    inherit: []
+
+  vip:
+    prefix: "<green>[VIP] "
+    suffix: ""
+    color: "<green>"
+    weight: 10
+    default: false
+    permissions:
+      - "nave.hat"
+      - "nave.nick"
+      - "nave.backpack"
+    # Server-spezifische Permissions
+    # Gelten NUR auf dem jeweiligen Server (passend zu server-name)
+    server-permissions:
+      skyblock:
+        - "nave.fly"
+        - "nave.island.size.large"
+      survival:
+        - "nave.sethome.3"
+      lobby:
+        - "nave.gadgets"
+    inherit:
+      - default
+
+  moderator:
+    prefix: "<aqua>[Mod] "
+    suffix: ""
+    color: "<aqua>"
+    weight: 50
+    default: false
+    permissions:
+      - "nave.kick"
+      - "nave.mute"
+      - "nave.ban.temp"
+      - "nave.vanish"
+      - "nave.tp"
+      - "nave.invsee"
+    inherit:
+      - vip
+
+  admin:
+    prefix: "<red>[Admin] "
+    suffix: ""
+    color: "<red>"
+    weight: 90
+    default: false
+    permissions:
+      - "nave.ban"
+      - "nave.unban"
+      - "nave.gamemode"
+      - "nave.give"
+      - "nave.world"
+      - "naveperms.admin"
+    inherit:
+      - moderator
+
+  owner:
+    prefix: "<dark_red>[Owner] "
+    suffix: ""
+    color: "<dark_red>"
+    weight: 100
+    default: false
+    permissions:
+      - "*"
+    inherit: []
+
+# Nachrichten (MiniMessage Format, {prefix} wird ersetzt)
+messages:
+  no-permission: "{prefix}<red>Keine Berechtigung!"
+  player-not-found: "{prefix}<red>Spieler nicht gefunden!"
+  group-not-found: "{prefix}<red>Gruppe nicht gefunden!"
+  group-added: "{prefix}<green>{player} <gray>→ Gruppe <white>{group}"
+  group-removed: "{prefix}<red>{player} <gray>← Gruppe <white>{group}"
+  perm-added: "{prefix}<green>{player} <gray>+ <white>{permission}"
+  perm-removed: "{prefix}<red>{player} <gray>- <white>{permission}"
+  reload: "{prefix}<green>Konfiguration neu geladen!"

@@ -1,0 +1,14 @@
+name: NavePerms
+version: '1.0.0'
+main: de.nave.perms.NavePerms
+api-version: '1.21'
+authors: [Nave]
+description: Schnelles Permission-System mit MySQL, BungeeCord-Sync, GUI und Web-Dashboard
+commands:
+  np:
+    description: NavePerms Hauptbefehl
+    aliases: [naveperms, perms]
+permissions:
+  naveperms.admin:
+    description: Admin-Rechte
+    default: op
